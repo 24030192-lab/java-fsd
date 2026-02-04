@@ -1,0 +1,57 @@
+	Code:
+import java.util.*;
+
+public class LogisticsSystem {
+
+//1.SET→UniqueTrackingIDs
+static Set<String> trackingIds = new HashSet<>();
+
+// 2. ARRAYLIST → Shipment movement history (ordered) staticArrayList<String>shipmentHistory=newArrayList<>();
+
+//3.MAP→Warehouse→(Product→ Quantity)
+staticMap<String,Map<String,Integer>>warehouseStock=new HashMap<>();
+
+publicstaticvoidmain(String[]args){
+
+// ----- UNIQUE TRACKING (SET) -----
+addTrackingId("PKG101"); addTrackingId("PKG102"); addTrackingId("PKG101");//duplicate,ignored
+
+System.out.println("TrackingIDs:"+ trackingIds);
+
+//-----ORDEREDPROCESSING(ARRAYLIST)-----
+addCheckpoint("PKG101arrivedatMumbaiHub"); addCheckpoint("PKG101 departed Mumbai Hub"); addCheckpoint("PKG101 arrived at Pune Hub");
+
+System.out.println("\nShipmentHistory:"); for (String log : shipmentHistory) {
+System.out.println(log);
+}
+
+//-----FASTLOOKUP(MAP)-----
+addStock("WH1", "Laptop", 50);
+addStock("WH1", "Mobile", 100);
+addStock("WH2","Tablet",30);
+
+System.out.println("\nWarehouse Stock:"); System.out.println(warehouseStock);
+}
+
+// Add tracking ID (Set prevents duplicates)
+ 
+
+	staticvoidaddTrackingId(Stringid){ if (trackingIds.add(id)) {
+System.out.println("TrackingIDadded:"+id);
+} else {
+System.out.println("DuplicateTrackingIDignored:"+id);
+}
+}
+
+// Add shipment checkpoint (keeps order)staticvoidaddCheckpoint(Stringcheckpoint){
+shipmentHistory.add(checkpoint);
+}
+
+// Add stock to warehouse
+staticvoidaddStock(StringwarehouseId,Stringproduct,int quantity) {
+warehouseStock.putIfAbsent(warehouseId,newHashMap<>()); Map<String, Integer> productStock =
+warehouseStock.get(warehouseId);
+
+productStock.put(product, productStock.getOrDefault(product,0)+quantity);
+}
+}
